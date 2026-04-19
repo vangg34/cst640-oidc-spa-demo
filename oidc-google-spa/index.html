@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OIDC Authentication Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-card">
+      <div class="eyebrow">DevMinds Inc. Secure Web App Demo</div>
+      <h1>OpenID Connect Single-Page Application</h1>
+      <p class="lead">
+        This sample SPA demonstrates OIDC-based social authentication using Google Identity Services.
+        After sign-in, the app decodes the returned ID token and displays minimal demographic data.
+      </p>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h2>What this app shows</h2>
+          <ul>
+            <li>Single-page design with static content</li>
+            <li>OIDC login using a social identity provider</li>
+            <li>Display of basic user identity attributes</li>
+          </ul>
+        </article>
+        <article class="feature-card">
+          <h2>Security focus</h2>
+          <ul>
+            <li>No password handling inside the SPA</li>
+            <li>Identity token returned by the provider</li>
+            <li>Session can be cleared from the browser</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="auth-card">
+        <h2>Sign in</h2>
+        <p class="helper-text">
+          Add your Google Client ID in <code>script.js</code>, then use the button below.
+        </p>
+
+        <div id="google-signin" class="google-button-container"></div>
+
+        <button id="signout-btn" class="secondary-btn hidden" type="button">Sign out</button>
+        <p id="status-message" class="status-message"></p>
+      </div>
+    </section>
+
+    <aside id="profile-panel" class="profile-card hidden" aria-live="polite">
+      <img id="profile-picture" class="avatar" src="" alt="User profile" />
+      <h2>User Profile</h2>
+      <div class="profile-row">
+        <span class="label">Name</span>
+        <span id="user-name">-</span>
+      </div>
+      <div class="profile-row">
+        <span class="label">Email</span>
+        <span id="user-email">-</span>
+      </div>
+      <div class="profile-row">
+        <span class="label">Google ID</span>
+        <span id="user-sub">-</span>
+      </div>
+      <p class="note">
+        This information comes from the ID token payload returned after successful authentication.
+      </p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>Course demo project for OIDC authentication in a browser-based SPA.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

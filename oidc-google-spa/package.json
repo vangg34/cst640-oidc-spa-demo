@@ -1,0 +1,9 @@
+{
+  "name": "oidc-google-spa-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple SPA demonstrating OIDC login with Google Identity Services",
+  "scripts": {
+    "start": "python -m http.server 5500"
+  }
+}
